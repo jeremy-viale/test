@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ma Valentine ?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #quiz {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #ff4d6d;
+            position: absolute;
+            border: 2px solid #ff4d6d;
+            touch-action: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz">
+        <h1>Coucou, La Saint-Valentin approche... et je me disais qu'elle serait beaucoup plus belle si tu acceptais d'être ma petit loutre, ca te dirait ? 🌹</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">OUI !</button>
+            <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">NON</button>
+        </div>
+    </div>
+
+    <div id="message" class="success-message">
+        <h1>Yeaaaah ! ❤️</h1>
+        <p style="font-size: 1.5rem; color: #ff4d6d;">C'est un rendez-vous ! <br> Je t'envoie un petit message...</p>
+        <div class="heart">💖</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // On définit une zone de sécurité pour que le bouton ne sorte pas de l'écran
+            const padding = 60;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+            const randomX = Math.floor(Math.random() * maxX) + (padding / 2);
+            const randomY = Math.floor(Math.random() * maxY) + (padding / 2);
+
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            // --- MODIFIE TON NUMÉRO ICI ---
+            const numero = "33684218988"; // Exemple: 33600000000
+            const message = "OUI ! Je veux bien être ta Valentine ! ❤️🌹";
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+            
+            // Ouvre WhatsApp après un court délai
+            setTimeout(() => {
+                const whatsappUrl = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+                window.location.href = whatsappUrl;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
